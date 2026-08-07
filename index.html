@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Space & Moon Explorer</title>
+  
+  <link rel="stylesheet" href="style.css">
+
+  <!-- External Libraries -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/suncalc/1.9.0/suncalc.min.js"></script>
+</head>
+<body>
+
+  <div id="canvas-container"></div>
+  
+  <div class="info-overlay" id="draggable-panel">
+    <!-- Draggable Header -->
+    <div class="panel-header" id="panel-header">
+      <h1>Moon Explorer</h1>
+      <button id="toggle-btn" class="minimize-btn" title="Minimize/Expand">−</button>
+    </div>
+    
+    <!-- Content Body (Collapsible) -->
+    <div class="panel-body" id="panel-body">
+      <hr>
+      
+      <div class="input-container">
+        <label for="date-picker">Select date:</label>
+        <input type="date" id="date-picker">
+      </div>
+
+      <div class="input-container">
+        <label for="time-speed">Simulation Speed:</label>
+        <select id="time-speed">
+          <option value="1" selected>Real-Time (1x)</option>
+          <option value="60">1 Min / Sec (60x)</option>
+          <option value="3600">1 Hour / Sec (3600x)</option>
+          <option value="86400">1 Day / Sec (86400x)</option>
+        </select>
+      </div>
+
+      <button id="loc-btn" class="btn">📍 Use my current location</button>
+      <p id="loc-status"></p>
+
+      <hr>
+
+      <p><strong>Simulated Time:</strong> <span id="sim-time">--:--:--</span></p>
+      <p><strong>Current status:</strong> <span id="phase-name">Loading...</span></p>
+      <p><strong>Illuminated part:</strong> <span id="phase-illumination">0%</span></p>
+      <p><strong>Moonrise:</strong> <span id="moon-rise">--:--</span></p>
+      <p><strong>Moonset:</strong> <span id="moon-set">--:--</span></p>
+      <p><strong>Direction (Azimuth):</strong> <span id="moon-azimuth">--°</span></p>
+      <p><strong>Altitude:</strong> <span id="moon-altitude">--°</span></p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
